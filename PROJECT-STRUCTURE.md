@@ -302,4 +302,5 @@ This keeps component code modular and maintainable.
 
 ---
 
+run with npm run dev:full
 *Last updated: 2026-11-05*
