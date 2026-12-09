@@ -1,0 +1,174 @@
+.submission-page {
+  max-width: 900px;
+  padding-block: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.submission-back {
+  color: var(--text-secondary);
+}
+
+.submission-page h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  margin: 1rem 0 0.5rem;
+}
+
+.submission-page p,
+.submission-page small {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.submission-panel,
+.review-queue {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.submission-panel,
+.review-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.submission-panel {
+  padding: clamp(1rem, 4vw, 2rem);
+  gap: 1.75rem;
+}
+
+.submission-fields {
+  border: 0;
+  min-inline-size: 0;
+}
+
+.submission-fields legend {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.submission-fields > p {
+  margin-bottom: 0.75rem;
+}
+
+.submission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.submission-wide {
+  grid-column: 1 / -1;
+}
+
+.submission-page label {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.submission-page input,
+.submission-page select {
+  padding: 0.65rem 0.75rem;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  color-scheme: dark;
+  border: 1px solid #646464;
+  border-radius: 7px;
+  font: inherit;
+  min-width: 0;
+}
+
+.submission-page :is(input, select, button, a, summary):focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+.submission-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.submission-primary,
+.submission-secondary {
+  width: fit-content;
+  padding: 0.55rem 0.85rem;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submission-primary {
+  background: #86efac;
+  color: #102918;
+  border: 1px solid transparent;
+}
+
+.submission-secondary {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  border: 1px solid #646464;
+}
+
+.submission-page button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.source-row {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.submission-page .submission-error { color: #fca5a5; }
+.submission-page .submission-success { color: #86efac; }
+
+.submission-login {
+  max-width: 420px;
+  gap: 1rem;
+}
+
+.review-item summary {
+  padding: 1rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.review-item summary span { color: var(--text-secondary); }
+
+.review-content {
+  border-top: 1px solid var(--border);
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.review-record {
+  background: var(--bg-dark);
+  border-radius: 8px;
+  padding: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.review-record dl > div {
+  margin-top: 0.55rem;
+}
+
+.review-record dt {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.review-record ul { padding-left: 1rem; }
+.review-record a { color: #a5b4fc; }
+.review-record small { display: block; }
+
+@media (max-width: 600px) {
+  .submission-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

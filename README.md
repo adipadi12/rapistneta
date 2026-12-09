@@ -16,6 +16,9 @@ A transparency project tracking criminal cases against Indian politicians. Each 
 - **Dark Theme** — Easy on the eyes
 
 ## How to contribute
+
+Use **Submit** on the site to propose a new politician or correct an existing record. The politician’s detail view shows their ID. Submissions wait for admin review before publication.
+
 ### Option A: Through PRs
 1. <code>git clone https://github.com/adipadi12/rapistneta.git</code>
 2. Open src/static/politicians-15k.json in any Text Editor
@@ -82,6 +85,14 @@ npm run dev
 # Build for production
 npm run build
 ```
+
+## Submission review setup
+
+1. Configure `DATABASE_URL`, `VITE_DATA_SOURCE=neon`, and a server-only `ADMIN_REVIEW_KEY` in `.env` for local development or in the Vercel project environment for deployment. Generate the key with `openssl rand -hex 32`. Keep it out of version control and client-side environment variables.
+2. On a new database, apply `db/schema.sql` first. Apply `db/submissions.sql` to create the review queue. On an existing database, apply just `db/submissions.sql`. Run it in the Neon SQL Editor or with `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/submissions.sql` if the connection string is set in your shell.
+3. Run `npm run dev:full` locally. Open `/admin`, enter the review key, and expand a submission to review its details and sources. **Approve and publish** writes it to Neon. **Reject** closes the submission. If the public record changed after a correction arrived, reject it and ask for a fresh submission.
+
+The public directory must use Neon to display approved records. Set `VITE_DATA_SOURCE=neon` before building or deploying the frontend.
 
 ## Data Sources
 

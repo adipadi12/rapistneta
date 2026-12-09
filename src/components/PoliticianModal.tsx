@@ -77,6 +77,7 @@ function PoliticianModal({ politician, onClose }: PoliticianModalProps) {
             <h2 className="modal-name">{politician.name}</h2>
             <p className="modal-party">{politician.party}</p>
             <p className="modal-position">{politician.position}</p>
+            <p className="modal-position">Politician ID {politician.id}</p>
 
             <div className="modal-divider"></div>
 

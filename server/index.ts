@@ -12,10 +12,14 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import { adminSubmissionsHandler, submissionsHandler } from './submissionHandlers.js';
 import { queryPoliticians, queryById, queryStats, queryRandom } from './db.js';
 
 const app  = express();
 const PORT = 3001;
+
+app.all('/api/submissions', submissionsHandler);
+app.all('/api/admin/submissions', adminSubmissionsHandler);
 
 app.use(cors());
 app.use(express.json());

@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
-import type { Politician, FilterParams, Statistics } from '../types';
+import type { Politician, FilterParams, SearchParams, Statistics } from '../types';
 import { politicianService } from '../data';
 
 /**
  * Custom hook for fetching politicians with filters
  */
-export const usePoliticians = (filters: FilterParams) => {
+export const usePoliticians = (filters: SearchParams) => {
   const [politicians, setPoliticians] = useState<Politician[]>([]);
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -20,6 +21,7 @@ export const usePoliticians = (filters: FilterParams) => {
         const result = await politicianService.search(filters);
         if (mounted) {
           setPoliticians(result.data);
+          setTotal(result.total);
         }
       } catch (err) {
         if (mounted) {
@@ -43,9 +45,11 @@ export const usePoliticians = (filters: FilterParams) => {
     filters.state,
     filters.district,
     filters.party,
+    filters.pagination?.page,
+    filters.pagination?.pageSize,
   ]);
 
-  return { politicians, loading, error };
+  return { politicians, total, loading, error };
 };
 
 /**

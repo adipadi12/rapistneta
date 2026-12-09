@@ -39,7 +39,7 @@
 .header-controls {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1.5rem;
 }
 
 .search-wrapper {
@@ -108,7 +108,7 @@
 
 .random-btn {
   padding: 0.5rem 1.25rem;
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #00c8ff 0%, #5209ff 100%);
   border: none;
   border-radius: 12px;
   color: white;
@@ -118,7 +118,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0rem;
   transition: all 0.2s;
   align-self: center;
 }
@@ -129,7 +129,6 @@
 }
 
 .random-icon {
-  font-size: 1.25rem;
 }
 
 @media (max-width: 768px) {
@@ -159,8 +158,9 @@
 }
 
 .submit-btn {
+  text-decoration: none;
   padding: 0.5rem 1.25rem;
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  background: linear-gradient(135deg, #072e15 0%, #16a34a 100%);
   border: none;
   border-radius: 8px;
   color: white;

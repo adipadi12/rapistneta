@@ -1,4 +1,4 @@
-import { useState, useMemo, lazy, Suspense } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import Header from './components/Header';
 import LocationFilter from './components/LocationFilter';
 import PoliticianGrid from './components/PoliticianGrid';
@@ -26,11 +26,12 @@ function App() {
   const debouncedSearchTerm = useDebounce(searchTerm, 300);
 
   // Fetch filtered politicians with debounced search
-  const { politicians: allFilteredPoliticians, loading: loadingFiltered } = usePoliticians({
+  const { politicians: paginatedPoliticians, total, loading: loadingFiltered } = usePoliticians({
     searchTerm: debouncedSearchTerm || undefined,
     status: filterStatus === 'all' ? undefined : filterStatus,
     state: selectedState || undefined,
     district: selectedDistrict || undefined,
+    pagination: { page: currentPage, pageSize: ITEMS_PER_PAGE },
   });
 
   // Fetch all politicians for statistics and spin wheel
@@ -39,15 +40,7 @@ function App() {
   // Fetch statistics (memoized for performance)
   const { statistics } = useStatistics();
 
-  // Calculate pagination
-  const totalPages = Math.ceil(allFilteredPoliticians.length / ITEMS_PER_PAGE);
-
-  // Get paginated politicians (memoized to avoid recalculation)
-  const paginatedPoliticians = useMemo(() => {
-    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    const endIndex = startIndex + ITEMS_PER_PAGE;
-    return allFilteredPoliticians.slice(startIndex, endIndex);
-  }, [allFilteredPoliticians, currentPage]);
+  const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
 
   // Reset to page 1 when filters change
   const handleFilterChange = (callback: () => void) => {
@@ -113,11 +106,11 @@ function App() {
         />
 
         {/* Results summary */}
-        {allFilteredPoliticians.length > 0 && (
+        {!loadingFiltered && total > 0 && (
           <div className="results-summary">
             Showing {((currentPage - 1) * ITEMS_PER_PAGE) + 1}-
-            {Math.min(currentPage * ITEMS_PER_PAGE, allFilteredPoliticians.length)} of{' '}
-            {allFilteredPoliticians.length} {allFilteredPoliticians.length === 1 ? 'politician' : 'politicians'}
+            {Math.min(currentPage * ITEMS_PER_PAGE, total)} of{' '}
+            {total} {total === 1 ? 'politician' : 'politicians'}
           </div>
         )}
 

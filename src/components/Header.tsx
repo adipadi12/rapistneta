@@ -68,19 +68,14 @@ function Header({
             </div>
 
             <button className="random-btn" onClick={onRandomClick}>
-              <span className="random-icon">🎲</span>
+              <span className="random-icon"></span>
               Random Spin
             </button>
           </div>
         </div>
       </div>
       <div className="header-actions">
-        <button
-          className="submit-btn"
-//          onClick={}
-        >
-          Submit
-        </button>
+        <a className="submit-btn" href="/submit">Submit</a>
         <button
           className="info-btn"
           onClick={() => setShowInfo(!showInfo)}
